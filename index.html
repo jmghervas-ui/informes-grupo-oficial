@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informe de Reunión de Grupo · Federación Apostólica Familias de España</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2pdf.js para generación directa de PDF con diseño incluido -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- Tipografías Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azul-pizarra: #3B5F8A;
+      --azul-marino-suave: #2B4666;
+      --azul-niebla: #EBF0F5;
+      --marron-nogal: #6B4C35;
+      --marron-caramelo: #9E714B;
+      --crema-lino: #FAF5EF;
+      --arena-suave: #F2EAE0;
+      --borde-arena: #D8C7B4;
+      --texto-principal: #3E352F;
+      --texto-secundario: #6E6055;
+      --placeholder-suave: #8A7C70;
+      --blanco: #FFFFFF;
+    }
+
+    body {
+      background-color: var(--crema-lino);
+      background-image:
+        radial-gradient(rgba(158, 113, 75, 0.08) 1px, transparent 1px),
+        linear-gradient(180deg, #FAF5EF 0%, #F2EAE0 100%);
+      background-size: 24px 24px, 100% 100%;
+      color: var(--texto-principal);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .font-serif-warm {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    .main-frame {
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--borde-arena);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px -16px rgba(62, 53, 47, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-field {
+      background-color: var(--blanco);
+      border: 1.5px solid var(--borde-arena);
+      border-radius: 16px;
+      box-shadow: 0 4px 14px -6px rgba(107, 76, 53, 0.08);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-field:focus-within {
+      border-color: var(--marron-caramelo);
+      box-shadow: 0 6px 20px -6px rgba(158, 113, 75, 0.18);
+    }
+
+    .card-sand {
+      background-color: var(--arena-suave);
+      border: 1.5px solid var(--borde-arena);
+      border-radius: 16px;
+    }
+
+    .card-sand:focus-within {
+      border-color: var(--marron-caramelo);
+      box-shadow: 0 6px 18px -6px rgba(158, 113, 75, 0.14);
+    }
+
+    .card-highlight {
+      background: linear-gradient(135deg, #F2EAE0 0%, #EBF0F5 100%);
+      border: 1.5px solid var(--borde-arena);
+      border-radius: 16px;
+      box-shadow: 0 4px 16px -6px rgba(59, 95, 138, 0.10);
+    }
+
+    /* Ergonomía multiplataforma: fuente mínima 16px (evita zoom en iOS) y altura mínima 44px */
+    .input-clean {
+      width: 100%;
+      min-height: 44px;
+      background-color: #FCF9F5;
+      border: 1px solid var(--borde-arena);
+      border-radius: 12px;
+      padding: 0.65rem 0.9rem;
+      color: var(--texto-principal);
+      font-size: 16px;
+      line-height: 1.5;
+      transition: all 0.2s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    textarea.input-clean {
+      resize: vertical;
+      overflow-y: hidden;
+    }
+
+    .input-clean::placeholder {
+      color: var(--placeholder-suave);
+      font-style: italic;
+    }
+
+    .input-clean:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-color: var(--azul-pizarra);
+      box-shadow: 0 0 0 3px rgba(59, 95, 138, 0.15);
+    }
+
+    .card-sand .input-clean {
+      background-color: #FFFFFF;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--azul-niebla);
+      color: var(--azul-marino-suave);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.38rem 1rem;
+      border-radius: 9999px;
+      border: 1px solid #C8D5E3;
+    }
+
+    .field-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.65rem;
+      height: 1.65rem;
+      padding: 0 0.35rem;
+      border-radius: 8px;
+      background-color: var(--azul-pizarra);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .field-num-warm {
+      background-color: var(--marron-caramelo);
+    }
+
+    .btn-touch {
+      min-height: 48px;
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 767px) {
+      .main-frame {
+        border-radius: 20px;
+      }
+      .card-field, .card-sand, .card-highlight {
+        border-radius: 14px;
+      }
+    }
+
+    /* Configuración A4 para impresión / PDF */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .main-frame {
+        border: 1px solid #D8C7B4 !important;
+        box-shadow: none !important;
+        border-radius: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .card-field, .card-sand, .card-highlight {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .input-clean {
+        background: transparent !important;
+        border: none !important;
+        padding: 0.15rem 0 !important;
+        min-height: auto !important;
+        font-size: 0.95rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="py-6 px-3 sm:py-10 sm:px-6 relative overflow-x-hidden">
+
+  <!-- Marcas de agua decorativas sutiles del Santuario -->
+  <svg class="no-print pointer-events-none fixed -top-10 -right-12 w-72 h-72 opacity-[0.06] text-[#3B5F8A]" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+    <path d="M60 10 L60 28 M52 17 L68 17"/>
+    <path d="M60 28 L96 58 L84 102 L36 102 L24 58 Z"/>
+    <path d="M22 102 L98 102 L106 112 L14 112 Z" fill="currentColor" stroke="none"/>
+  </svg>
+  <svg class="no-print pointer-events-none fixed -bottom-10 -left-12 w-72 h-72 opacity-[0.06] text-[#9E714B]" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+    <path d="M60 10 L60 28 M52 17 L68 17"/>
+    <path d="M60 28 L96 58 L84 102 L36 102 L24 58 Z"/>
+    <path d="M22 102 L98 102 L106 112 L14 112 Z" fill="currentColor" stroke="none"/>
+  </svg>
+
+  <main class="max-w-4xl mx-auto relative z-10">
+
+    <!-- Contenedor principal exportable a PDF -->
+    <div id="pdf-content" class="main-frame">
+      <!-- Franja superior de acento en degradado azul pizarra a marrón caramelo -->
+      <div class="h-2.5 w-full bg-gradient-to-r from-[#2B4666] via-[#3B5F8A] to-[#9E714B]"></div>
+
+      <form id="informeForm" autocomplete="off" class="p-5 sm:p-8 md:p-10 space-y-7 relative" novalidate>
+
+        <!-- Marca de agua interna sutil -->
+        <svg class="pointer-events-none absolute top-6 right-6 w-36 h-36 opacity-[0.05] text-[#3B5F8A]" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <path d="M60 10 L60 26 M53 17 L67 17"/>
+          <path d="M60 26 L94 56 L82 98 L38 98 L26 56 Z"/>
+        </svg>
+
+        <!-- CABECERA CON LOGOTIPO VECTORIAL Y CAMPOS OBLIGATORIOS -->
+        <header class="card-highlight p-6 sm:p-7 relative">
+          <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-7 pb-5 border-b border-[#D8C7B4]">
+            <div class="flex-shrink-0 p-2 rounded-2xl bg-white/95 border border-[#D8C7B4] shadow-sm">
+              <svg width="82" height="88" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblema Federación Apostólica Familias de España">
+                <!-- Cruz superior en marrón tostado -->
+                <path d="M60 6V26M50 15H70" stroke="#9E714B" stroke-width="4.5" stroke-linecap="round"/>
+                <!-- Silueta del Santuario en azul pizarra -->
+                <path d="M60 26L104 60L90 110H30L16 60L60 26Z" stroke="#3B5F8A" stroke-width="5.5" stroke-linejoin="round"/>
+                <!-- Base del Santuario -->
+                <path d="M23 110H97L108 122H12L23 110Z" fill="#3B5F8A"/>
+                <!-- Hoja central en marrón tostado -->
+                <path d="M60 44C47 52 44 67 60 79C76 67 73 52 60 44Z" stroke="#9E714B" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M60 49V76M60 58L52 54M60 63L68 59M60 70L53 66" stroke="#9E714B" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Mano izquierda en azul pizarra -->
+                <path d="M40 58C35 68 35 84 44 95C48 100 50 103 50 106M45 64C42 74 44 86 52 94" stroke="#3B5F8A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Mano derecha en azul pizarra -->
+                <path d="M80 58C85 68 85 84 76 95C72 100 70 103 70 106M75 64C78 74 76 86 68 94" stroke="#3B5F8A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="text-center sm:text-left">
+              <p class="text-xs font-bold uppercase tracking-widest text-[#9E714B] mb-1">
+                Schoenstatt
+              </p>
+              <p class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#2B4666] leading-tight">
+                FEDERACIÓN APOSTÓLICA – Familias de España
+              </p>
+              <h1 class="font-serif-warm text-2xl sm:text-3xl font-bold text-[#6B4C35] mt-1.5">
+                Informe de Reunión de Grupo
+              </h1>
+            </div>
+          </div>
+
+          <!-- Cabecera editable con 2 campos obligatorios -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5">
+            <div>
+              <label for="nombre_grupo" class="block text-xs font-bold uppercase tracking-wider text-[#6B4C35] mb-1.5">
+                Nombre de grupo <span class="text-[#9E714B] normal-case font-semibold">* (obligatorio)</span>
+              </label>
+              <input type="text" id="nombre_grupo" name="nombre_grupo" autocomplete="off" required
+                     placeholder="Ej: Grupo Familia de Nazaret"
+                     class="input-clean font-medium">
+            </div>
+            <div>
+              <label for="mes_ano" class="block text-xs font-bold uppercase tracking-wider text-[#6B4C35] mb-1.5">
+                Mes / Año <span class="text-[#9E714B] normal-case font-semibold">* (obligatorio)</span>
+              </label>
+              <input type="text" id="mes_ano" name="mes_ano" autocomplete="off" required
+                     placeholder="Ej: Noviembre 2026"
+                     class="input-clean font-medium">
+            </div>
+          </div>
+        </header>
+
+        <!-- RECUADRO CÁLIDO DE INSTRUCCIONES -->
+        <aside class="no-print card-sand p-4 sm:p-5 flex items-start gap-3.5 border-l-4 border-l-[#9E714B]">
+          <div class="w-9 h-9 rounded-xl bg-[#9E714B]/15 text-[#6B4C35] flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <p class="text-sm text-[#3E352F] leading-relaxed">
+            Una vez completado el formulario, pulsa <strong>Guardar PDF (elegir carpeta)</strong> y envía el PDF generado por <strong>correo electrónico</strong> a <strong>Charo y Álvaro Obando</strong>.
+          </p>
+        </aside>
+
+        <!-- SECCIÓN I. DATOS DEL ENCUENTRO -->
+        <section class="space-y-3.5" aria-labelledby="sec-1">
+          <div class="px-1">
+            <h2 id="sec-1" class="section-pill">I. Datos del Encuentro</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="card-field p-5">
+              <label for="fecha_reunion" class="flex items-center text-sm font-semibold text-[#6B4C35] mb-2">
+                <span class="field-num">1</span>
+                <span>Fecha</span>
+              </label>
+              <input type="text" id="fecha_reunion" name="fecha_reunion" autocomplete="off"
+                     placeholder="Día, mes y año"
+                     class="input-clean">
+            </div>
+
+            <div class="card-field p-5">
+              <label for="lugar_reunion" class="flex items-center text-sm font-semibold text-[#6B4C35] mb-2">
+                <span class="field-num">5</span>
+                <span>Lugar de la reunión</span>
+              </label>
+              <input type="text" id="lugar_reunion" name="lugar_reunion" autocomplete="off"
+                     placeholder="Casa de... / Santuario / Sala"
+                     class="input-clean">
+            </div>
+          </div>
+
+          <div class="card-field p-5">
+            <label for="matrimonio_responsable" class="flex items-center text-sm font-semibold text-[#6B4C35] mb-2">
+              <span class="field-num">4</span>
+              <span>Matrimonio responsable de la reunión</span>
+            </label>
+            <input type="text" id="matrimonio_responsable" name="matrimonio_responsable" autocomplete="off"
+                   placeholder="Nombres del matrimonio responsable"
+                   class="input-clean">
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="card-field p-5">
+              <label for="presentes" class="flex items-center text-sm font-semibold text-[#6B4C35] mb-2">
+                <span class="field-num">2</span>
+                <span>Presentes</span>
+              </label>
+              <textarea id="presentes" name="presentes" rows="3" autocomplete="off"
+                        placeholder="Escribir aquí los nombres de los matrimonios asistentes"
+                        class="input-clean"></textarea>
+            </div>
+
+            <div class="card-field p-5">
+              <label for="ausentes" class="flex items-center text-sm font-semibold text-[#6B4C35] mb-2">
+                <span class="field-num">3</span>
+                <span>Ausentes</span>
+              </label>
+              <textarea id="ausentes" name="ausentes" rows="3" autocomplete="off"
+                        placeholder="Escribir aquí los nombres de los matrimonios ausentes"
+                        class="input-clean"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN II. VIDA DEL GRUPO Y DESARROLLO DE LA REUNIÓN -->
+        <section class="space-y-3.5" aria-labelledby="sec-2">
+          <div class="px-1">
+            <h2 id="sec-2" class="section-pill">II. Vida del Grupo y Desarrollo de la Reunión</h2>
+          </div>
+
+          <div class="card-field p-5 sm:p-6">
+            <label for="desarrollo" class="flex items-start text-sm font-semibold text-[#6B4C35] mb-1.5">
+              <span class="field-num mt-0.5">6</span>
+              <span>Desarrollo de la reunión</span>
+            </label>
+            <p class="text-xs text-[#6E6055] mb-3 ml-8 leading-relaxed">
+              Oración inicial. Ecos de nuestras familias, ecos de nuestras actividades apostólicas. Desarrollo del tema.
+            </p>
+            <textarea id="desarrollo" name="desarrollo" rows="4" autocomplete="off"
+                      placeholder="Escribir aquí..."
+                      class="input-clean"></textarea>
+          </div>
+
+          <div class="card-field p-5 sm:p-6">
+            <label for="realizacion_proposito" class="flex items-start text-sm font-semibold text-[#6B4C35] mb-1.5">
+              <span class="field-num mt-0.5">7</span>
+              <span>Realización del propósito de la reunión anterior</span>
+            </label>
+            <p class="text-xs text-[#6E6055] mb-3 ml-8 leading-relaxed">
+              Bien, mal, nos ha enriquecido, nos ha gustado, no acertamos con el propósito, etc.
+            </p>
+            <textarea id="realizacion_proposito" name="realizacion_proposito" rows="3" autocomplete="off"
+                      placeholder="Escribir aquí..."
+                      class="input-clean"></textarea>
+          </div>
+        </section>
+
+        <!-- SECCIÓN III. TEMA, CONCLUSIONES Y PROPÓSITO -->
+        <section class="space-y-3.5" aria-labelledby="sec-3">
+          <div class="px-1">
+            <h2 id="sec-3" class="section-pill">III. Tema, Conclusiones y Propósito</h2>
+          </div>
+
+          <div class="card-field p-5 sm:p-6">
+            <label for="tema" class="flex items-center text-sm font-semibold text-[#6B4C35] mb-2">
+              <span class="field-num">8</span>
+              <span>Tema</span>
+            </label>
+            <input type="text" id="tema" name="tema" autocomplete="off"
+                   placeholder="Escribir aquí el tema trabajado..."
+                   class="input-clean font-medium">
+          </div>
+
+          <div class="card-field p-5 sm:p-6">
+            <label for="conclusiones" class="flex items-start text-sm font-semibold text-[#6B4C35] mb-1.5">
+              <span class="field-num mt-0.5">10</span>
+              <span>Conclusiones</span>
+            </label>
+            <p class="text-xs text-[#6E6055] mb-3 ml-8 leading-relaxed">
+              Presentar en varios puntos las ideas principales y nuestras reflexiones.
+            </p>
+            <textarea id="conclusiones" name="conclusiones" rows="5" autocomplete="off"
+                      placeholder="Escribir aquí..."
+                      class="input-clean"></textarea>
+          </div>
+
+          <div class="card-highlight p-5 sm:p-6">
+            <label for="proposito" class="flex items-start text-sm font-bold text-[#2B4666] mb-1.5">
+              <span class="field-num field-num-warm mt-0.5">11</span>
+              <span>Propósito</span>
+            </label>
+            <p class="text-xs text-[#6E6055] mb-3 ml-8 leading-relaxed">
+              Propósito que el grupo asume para llevar a la vida cotidiana, hasta el próximo encuentro, los contenidos y las reflexiones trabajados durante la reunión.
+            </p>
+            <textarea id="proposito" name="proposito" rows="3" autocomplete="off"
+                      placeholder="Escribir aquí..."
+                      class="input-clean bg-white"></textarea>
+          </div>
+        </section>
+
+        <!-- SECCIÓN IV. VIDA COMPARTIDA Y CONSEJO -->
+        <section class="space-y-3.5" aria-labelledby="sec-4">
+          <div class="px-1">
+            <h2 id="sec-4" class="section-pill">IV. Vida Compartida y Consejo</h2>
+          </div>
+
+          <div class="card-field p-5 sm:p-6">
+            <label for="acontecimientos" class="flex items-start text-sm font-semibold text-[#6B4C35] mb-2">
+              <span class="field-num mt-0.5">12</span>
+              <span>Acontecimientos importantes del grupo que nos gustaría compartir con los demás</span>
+            </label>
+            <textarea id="acontecimientos" name="acontecimientos" rows="3" autocomplete="off"
+                      placeholder="Escribir aquí..."
+                      class="input-clean"></textarea>
+          </div>
+
+          <div class="card-field p-5 sm:p-6">
+            <label for="dificultades" class="flex items-start text-sm font-semibold text-[#6B4C35] mb-2">
+              <span class="field-num mt-0.5">13</span>
+              <span>Posibles dificultades o preguntas para las que el grupo busca respuestas</span>
+            </label>
+            <textarea id="dificultades" name="dificultades" rows="3" autocomplete="off"
+                      placeholder="Escribir aquí..."
+                      class="input-clean"></textarea>
+          </div>
+
+          <div class="card-field p-5 sm:p-6">
+            <label for="propuestas_consejo" class="flex items-start text-sm font-semibold text-[#6B4C35] mb-2">
+              <span class="field-num mt-0.5">14</span>
+              <span>Posibles propuestas para el Consejo</span>
+            </label>
+            <textarea id="propuestas_consejo" name="propuestas_consejo" rows="3" autocomplete="off"
+                      placeholder="Escribir aquí..."
+                      class="input-clean"></textarea>
+          </div>
+        </section>
+
+        <!-- PIE SIMPLIFICADO: SOLO "Preparado por:" (sin caja de fecha abajo) -->
+        <section class="card-sand p-5 sm:p-6" aria-label="Firma del informe">
+          <label for="preparado_por" class="block text-xs font-bold uppercase tracking-wider text-[#6B4C35] mb-1.5">
+            Preparado por:
+          </label>
+          <input type="text" id="preparado_por" name="preparado_por" autocomplete="off"
+                 placeholder="Nombre(s) / Matrimonio"
+                 class="input-clean">
+        </section>
+
+        <!-- ÚNICO BOTÓN PRINCIPAL: GUARDAR PDF (ELEGIR CARPETA) -->
+        <section class="no-print flex justify-center pt-2">
+          <button type="submit" id="btn-descargar-pdf"
+                  class="btn-touch w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 rounded-2xl bg-[#3B5F8A] hover:bg-[#2B4666] active:scale-[0.99] text-white font-semibold text-base sm:text-lg shadow-md hover:shadow-lg transition cursor-pointer">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+            </svg>
+            <span id="btn-pdf-label">Guardar PDF (elegir carpeta)</span>
+          </button>
+        </section>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- TOAST DE AVISOS -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#2B4666] text-white text-sm font-medium shadow-lg max-w-sm">
+    <span id="toast-icon">✓</span>
+    <span id="toast-msg">Acción completada</span>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('informeForm');
+      const btnPdf = document.getElementById('btn-descargar-pdf');
+      const btnPdfLabel = document.getElementById('btn-pdf-label');
+
+      let toastTimer = null;
+      function showToast(message, isError = false) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = message;
+        document.getElementById('toast-icon').textContent = isError ? '!' : '✓';
+        toast.style.backgroundColor = isError ? '#9E714B' : '#2B4666';
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 6000);
+      }
+
+      function val(id) {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+      }
+
+      function autoResizeTextarea(el) {
+        if (!el || el.tagName !== 'TEXTAREA') return;
+        el.style.height = 'auto';
+        el.style.height = Math.max(el.scrollHeight, 84) + 'px';
+      }
+
+      // Reinicia completamente el formulario al cargar o volver atrás (sin valores heredados)
+      function resetFormCompletely() {
+        form.reset();
+        document.querySelectorAll('input, textarea').forEach(el => {
+          el.value = '';
+          el.classList.remove('ring-2', 'ring-[#9E714B]');
+          if (el.tagName === 'TEXTAREA') autoResizeTextarea(el);
+        });
+      }
+
+      window.addEventListener('pageshow', resetFormCompletely);
+
+      document.querySelectorAll('input, textarea').forEach(el => {
+        el.addEventListener('input', () => {
+          el.classList.remove('ring-2', 'ring-[#9E714B]');
+          if (el.tagName === 'TEXTAREA') autoResizeTextarea(el);
+        });
+      });
+
+      function validateRequiredFields() {
+        const required = [
+          { id: 'nombre_grupo', label: 'Nombre de grupo' },
+          { id: 'mes_ano', label: 'Mes / Año' }
+        ];
+        const missing = [];
+        required.forEach(item => {
+          const el = document.getElementById(item.id);
+          if (!el || !el.value.trim()) {
+            missing.push(item);
+            if (el) el.classList.add('ring-2', 'ring-[#9E714B]');
+          } else if (el) {
+            el.classList.remove('ring-2', 'ring-[#9E714B]');
+          }
+        });
+
+        if (missing.length > 0) {
+          const firstEl = document.getElementById(missing[0].id);
+          if (firstEl) {
+            firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstEl.focus();
+          }
+          showToast(`Por favor, completa: ${missing.map(m => m.label).join(', ')}`, true);
+          return false;
+        }
+        return true;
+      }
+
+      function buildPdfFilename() {
+        const clean = (str) => (str || 'SinEspecificar')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-zA-Z0-9_-]+/g, '_')
+          .replace(/^_+|_+$/g, '');
+        return `Informe_Grupo_${clean(val('nombre_grupo'))}_${clean(val('mes_ano'))}.pdf`;
+      }
+
+      function getPdfOptions(filename) {
+        return {
+          margin: [6, 6, 6, 6],
+          filename: filename,
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FAF5EF' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        };
+      }
+
+      // Clon limpio para exportar el PDF con el contenido escrito y el diseño completo
+      function createPrintableClone() {
+        const source = document.getElementById('pdf-content');
+        const clone = source.cloneNode(true);
+        clone.querySelectorAll('.no-print').forEach(el => el.remove());
+
+        const origFields = source.querySelectorAll('input, textarea');
+        const cloneFields = clone.querySelectorAll('input, textarea');
+        origFields.forEach((orig, idx) => {
+          const target = cloneFields[idx];
+          if (!target) return;
+          const div = document.createElement('div');
+          div.className = 'text-sm text-[#3E352F] leading-relaxed whitespace-pre-wrap pt-1';
+          const value = orig.value.trim();
+          div.textContent = value || '—';
+          if (!value) div.style.color = '#8A7C70';
+          target.parentNode.replaceChild(div, target);
+        });
+
+        const wrapper = document.createElement('div');
+        wrapper.style.backgroundColor = '#FAF5EF';
+        wrapper.style.padding = '12px';
+        wrapper.style.width = '760px';
+        wrapper.appendChild(clone);
+        return wrapper;
+      }
+
+      async function savePdfWithPicker() {
+        if (!validateRequiredFields()) return;
+        const filename = buildPdfFilename();
+        btnPdf.disabled = true;
+        btnPdfLabel.textContent = 'Generando PDF...';
+
+        try {
+          if (typeof html2pdf === 'undefined') {
+            window.print();
+            return;
+          }
+
+          const printable = createPrintableClone();
+          const opt = getPdfOptions(filename);
+
+          if (typeof window.showSaveFilePicker === 'function') {
+            const pdfBlob = await html2pdf().set(opt).from(printable).outputPdf('blob');
+            const handle = await window.showSaveFilePicker({
+              suggestedName: filename,
+              types: [
+                {
+                  description: 'Documento PDF',
+                  accept: { 'application/pdf': ['.pdf'] }
+                }
+              ]
+            });
+            const writable = await handle.createWritable();
+            await writable.write(pdfBlob);
+            await writable.close();
+            showToast(`PDF guardado: ${handle.name || filename}. Recuerda enviarlo por correo electrónico a Charo y Álvaro Obando.`);
+          } else {
+            await html2pdf().set(opt).from(printable).save();
+            showToast(`PDF descargado: ${filename}. Recuerda enviarlo por correo electrónico a Charo y Álvaro Obando.`);
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            return;
+          }
+          console.error('Error al guardar PDF:', err);
+          window.print();
+        } finally {
+          btnPdf.disabled = false;
+          btnPdfLabel.textContent = 'Guardar PDF (elegir carpeta)';
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        savePdfWithPicker();
+      });
+    })();
+  </script>
+</body>
+</html>
